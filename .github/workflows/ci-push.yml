@@ -1,11 +1,11 @@
-name: Python Matrix
+name: Upload Artifact
 on: [ push ]
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: [ '3.10', '3.11' ]
     steps:
-      - run: |
-          echo "Active Python version: ${{ matrix.python-version }}"
+      - run: date > build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-metadata
+          path: build.txt
