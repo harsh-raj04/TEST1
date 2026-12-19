@@ -1,12 +1,10 @@
-name: PR Check
-on:
-  pull_request:
-    branches: [ develop ]
+name: Python Matrix
+on: [ push ]
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ '3.10', '3.11' ]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Branch: ${{ github.ref }}"
-          echo "Actor: ${{ github.actor }}"
+      - run: echo "Active Python version: ${{ matrix.python-version }}"
