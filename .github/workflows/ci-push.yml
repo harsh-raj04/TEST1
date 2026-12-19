@@ -1,12 +1,12 @@
-name: CI Push Check
+name: PR Check
 on:
-  push:
-    branches: [ main ]
+  pull_request:
+    branches: [ develop ]
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          echo "Repository: ${{ github.repository }}"
-          echo "Commit SHA: ${{ github.sha }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Actor: ${{ github.actor }}"
