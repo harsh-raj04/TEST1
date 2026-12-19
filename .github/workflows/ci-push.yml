@@ -7,4 +7,5 @@ jobs:
       matrix:
         python-version: [ '3.10', '3.11' ]
     steps:
-      - run: echo "Active Python version: ${{ matrix.python-version }}"
+      - run: |
+          echo "Active Python version: ${{ matrix.python-version }}"
